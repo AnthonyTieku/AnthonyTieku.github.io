@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMV Průvodce – Začni tvořit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --bg2: #141417;
+    --bg3: #1c1c22;
+    --accent: #e63562;
+    --accent2: #ff8c42;
+    --accent3: #7b61ff;
+    --text: #f0eee8;
+    --muted: #888799;
+    --border: rgba(255,255,255,0.08);
+    --card: #16161b;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem 6rem;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 50%, rgba(230,53,98,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 80% 30%, rgba(123,97,255,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 60% 80%, rgba(255,140,66,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(230,53,98,0.35);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+  }
+  .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn:hover { opacity: 0.85; transform: translateY(-2px); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.25); }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'Syne', sans-serif;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+    animation: scrollpulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollpulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 860px; margin: 0 auto; }
+  .container-wide { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .section-intro {
+    color: var(--muted);
+    font-size: 1.05rem;
+    font-weight: 300;
+    max-width: 600px;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ── CO JE AMV ── */
+  .what-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  @media (max-width: 620px) { .what-grid { grid-template-columns: 1fr; } }
+  .what-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+  }
+  .what-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+  }
+  .what-card p { font-size: 0.93rem; color: var(--muted); line-height: 1.65; }
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 0.75rem;
+  }
+  .pill-red { background: rgba(230,53,98,0.15); color: var(--accent); }
+  .pill-purple { background: rgba(123,97,255,0.15); color: var(--accent3); }
+  .pill-orange { background: rgba(255,140,66,0.15); color: var(--accent2); }
+  .pill-green { background: rgba(60,210,130,0.15); color: #3cd282; }
+
+  /* ── STEPS ── */
+  .steps-bg { background: var(--bg2); }
+  .steps-list { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 1.5rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(255,255,255,0.06);
+    padding-top: 4px;
+  }
+  .step-body h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .step-body p { color: var(--muted); font-size: 0.95rem; }
+  .step-body ul {
+    margin-top: 0.75rem;
+    padding-left: 1.25rem;
+    color: var(--muted);
+    font-size: 0.93rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .step-body ul li::marker { color: var(--accent); }
+  .step-tag {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 12px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--accent2);
+    background: rgba(255,140,66,0.1);
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  @media (max-width: 500px) { .step { grid-template-columns: 48px 1fr; } .step-num { font-size: 2rem; } }
+
+  /* ── SOFTWARE ── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+  .tool-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .tool-card:hover { border-color: rgba(255,255,255,0.18); }
+  .tool-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .tool-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem; }
+  .tool-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .badge {
+    font-size: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .badge-free { background: rgba(60,210,130,0.15); color: #3cd282; }
+  .badge-paid { background: rgba(255,140,66,0.12); color: var(--accent2); }
+  .badge-beginner { background: rgba(123,97,255,0.12); color: var(--accent3); }
+  .badge-advanced { background: rgba(230,53,98,0.12); color: var(--accent); }
+
+  /* ── TIPY ── */
+  .tips-bg { background: var(--bg2); }
+  .tip-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 3rem; }
+  .tip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .tip-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .tip-icon-red { background: rgba(230,53,98,0.15); }
+  .tip-icon-purple { background: rgba(123,97,255,0.15); }
+  .tip-icon-orange { background: rgba(255,140,66,0.15); }
+  .tip-icon-green { background: rgba(60,210,130,0.15); }
+  .tip-icon-blue { background: rgba(64,160,255,0.15); }
+  .tip h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .tip p { font-size: 0.9rem; color: var(--muted); }
+
+  /* ── CTA ── */
+  .cta-section {
+    text-align: center;
+    padding: 7rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(230,53,98,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .cta-section p { color: var(--muted); max-width: 420px; margin: 0 auto 2.5rem; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: rgba(13,13,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 13px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  @media (max-width: 600px) { .nav-links { display: none; } }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  footer span { color: var(--accent); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 48px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin-bottom: 2rem;
+  }
+
+  /* anchor offset for fixed nav */
+  [id] { scroll-margin-top: 80px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#"><span>AMV</span>průvodce</a>
+  <div class="nav-links">
+    <a href="#co-je-amv">Co je AMV</a>
+    <a href="#jak-zacit">Jak začít</a>
+    <a href="#software">Software</a>
+    <a href="#tipy">Tipy</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Průvodce pro začátečníky</div>
+  <h1>Tvoř svá první<br><span>AMV videa</span></h1>
+  <p>Anime music video je umění sestřihu, rytmu a emocí. Tenhle průvodce tě provede od nuly – bez předchozích zkušeností.</p>
+  <div class="btn-group">
+    <a href="#jak-zacit" class="btn btn-primary">Začít tvořit</a>
+    <a href="#co-je-amv" class="btn btn-ghost">Co je AMV?</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- CO JE AMV -->
+<section id="co-je-amv">
+  <div class="container">
+    <div class="section-label">Základy</div>
+    <h2 class="section-title">Co vlastně AMV je?</h2>
+    <div class="divider"></div>
+    <p>AMV (Anime Music Video) je krátký videoklip složený ze záběrů z anime, synchronizovaných s hudbou. Nejde jen o náhodné poskládání obrázků – jde o vyprávění příběhu pohybem, střihem a rytmem. Tvoří je fanoušci po celém světě a sdílí je na YouTube, Bilibili nebo AMV.org.</p>
+    <div class="what-grid">
+      <div class="what-card">
+        <div class="pill pill-red">Střihové AMV</div>
+        <h3>Rhythm / Beat sync</h3>
+        <p>Záběry se střídají přesně na doby v hudbě. Nejpopulárnější styl – velmi vizuálně silný, ale vyžaduje přesnost.</p>
+      </div>
+      <div class="what-card">
+        <div class="pill pill-purple">Příběhové AMV</div>
+        <h3>Story / Drama</h3>
+        <p>Záběry sledují příběhovou linii nebo emoce postav. Hodí se pro pomalé balady a dramata.</p>
+      </div>
+      <div class="what-card">
+        <div class="pill pill-orange">Efektová AMV</div>
+        <h3>Efekty / Motion blur</h3>
+        <p>Masivní vizuální efekty, překryvy a compositing. Technicky náročné, ale výsledek je impresivní.</p>
+      </div>
+      <div class="what-card">
+        <div class="pill pill-green">Multisource AMV</div>
+        <h3>Multisource</h3>
+        <p>Záběry z více různých anime v jednom videu. Vyžaduje dobrý smysl pro konzistenci stylu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JAK ZAČÍT -->
+<section id="jak-zacit" class="steps-bg">
+  <div class="container">
+    <div class="section-label">Postup krok za krokem</div>
+    <h2 class="section-title">Jak vytvořit první AMV</h2>
+    <div class="divider"></div>
+    <p class="section-intro">Každé dobré AMV začíná přípravou, ne střihem. Projdi si těchto 6 kroků a budeš připraven.</p>
+    <div class="steps-list">
+
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Vyber hudbu</h3>
+          <p>Hudba je základ celého AMV. Vše ostatní se přizpůsobuje jí – tempo, nálada i výběr záběrů.</p>
+          <ul>
+            <li>Začni s písní, kterou dobře znáš – budeš slyšet každou dobu</li>
+            <li>Kratší píseň (2–3 min) je pro první AMV ideální</li>
+            <li>Vyhni se písním s monotónním tempem – dynamická hudba je vděčnější</li>
+          </ul>
+          <div class="step-tag">⚡ Tip: Nepouži celou písničku – ořízni ji na nejsilnější část</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Vyber anime a sežeň materiál</h3>
+          <p>Potřebuješ zdrojové video v co nejvyšší kvalitě. Nejlepší jsou Blu-ray ripy.</p>
+          <ul>
+            <li>Vyber anime, které znáš dobře – víš, kde jsou nejlepší scény</li>
+            <li>Stahuj jen z legálních zdrojů nebo Blu-ray disků, které vlastníš</li>
+            <li>Rozlišení minimálně 1080p, ideálně bez vodoznaků</li>
+            <li>Vhodné zdroje: Nyaa.si (Blu-ray ripy pro soukromé účely), vlastní disky</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>Analyzuj hudbu a naplánuj strukturu</h3>
+          <p>Před otevřením editoru si prolož hudbu a napiš si, co chceš kde vidět.</p>
+          <ul>
+            <li>Označuj si intro / verse / chorus / breakdown / outro</li>
+            <li>Na refrén přichovej nejsilnější záběry</li>
+            <li>Načrtni si na papír hrubý storyboard nebo alespoň seznam scén</li>
+          </ul>
+          <div class="step-tag">⚡ Tip: Tenhle krok šetří hodiny práce v editoru</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>Sestříhej záběry</h3>
+          <p>Teď přichází samotný střih. Klíčové pravidlo: méně je více. Nepřeplňuj video záběry.</p>
+          <ul>
+            <li>Přidej hudbu jako první a zamkni ji</li>
+            <li>Přidávej záběry jeden po druhém – každý záběr musí mít důvod</li>
+            <li>Průměrná délka záběru v dynamickém AMV je 0,5–2 sekundy</li>
+            <li>Střídej typy záběrů: detail × celek, pohyb × klid, světlo × tma</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-body">
+          <h3>Přidej efekty a barevnou korekci</h3>
+          <p>Efekty jsou třešinka – ne základ. Nejprve musí fungovat střih, pak teprve přidávej efekty.</p>
+          <ul>
+            <li>Barevná korekce sjednotí záběry z různých epizod</li>
+            <li>Motion blur na rychlé střihy dodá plynulost</li>
+            <li>Masking umožní přechody a skrytí nechtěných prvků</li>
+            <li>Začni bez efektů – přidávej postupně</li>
+          </ul>
+          <div class="step-tag">⚡ Tip: Jeden efekt použitý správně > deset efektů nahodile</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">06</div>
+        <div class="step-body">
+          <h3>Export a sdílení</h3>
+          <p>Posledním krokem je správný export a následné sdílení s komunitou.</p>
+          <ul>
+            <li>Export do H.264 nebo H.265, rozlišení 1080p nebo 4K</li>
+            <li>Bitrate alespoň 8–12 Mbps pro plynulý obraz</li>
+            <li>YouTube automaticky sníží kvalitu – exportuj v co nejvyšší kvalitě</li>
+            <li>Přidej zdroje anime a hudby do popisu videa</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOFTWARE -->
+<section id="software">
+  <div class="container-wide">
+    <div class="container" style="padding: 0;">
+      <div class="section-label">Nástroje</div>
+      <h2 class="section-title">Jaký editor použít?</h2>
+      <div class="divider"></div>
+      <p class="section-intro">Každý editor má své výhody. Pro začátečníky doporučujeme DaVinci Resolve – je zdarma a profesionální.</p>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-name">DaVinci Resolve</div>
+        <div class="tool-desc">Profesionální editor zdarma. Skvělá barevná korekce, solidní efekty. Nejlepší volba pro začátečníky i pokročilé.</div>
+        <div class="tool-meta">
+          <span class="badge badge-free">Zdarma</span>
+          <span class="badge badge-beginner">Začátečníci</span>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Adobe Premiere Pro</div>
+        <div class="tool-desc">Průmyslový standard. Skvělá integrace s After Effects pro efekty. Vyžaduje předplatné.</div>
+        <div class="tool-meta">
+          <span class="badge badge-paid">Placený</span>
+          <span class="badge badge-advanced">Pokročilí</span>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Adobe After Effects</div>
+        <div class="tool-desc">Král efektů a compositing. Nepouží se jako hlavní editor, ale jako doplněk k Premiere. Nutný pro motion blur a masking.</div>
+        <div class="tool-meta">
+          <span class="badge badge-paid">Placený</span>
+          <span class="badge badge-advanced">Pokročilí</span>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Sony Vegas Pro</div>
+        <div class="tool-desc">Historicky populární v AMV komunitě. Jednoduchý interface, dobrý pro začátečníky. Méně efektů než konkurence.</div>
+        <div class="tool-meta">
+          <span class="badge badge-paid">Placený</span>
+          <span class="badge badge-beginner">Začátečníci</span>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Kdenlive</div>
+        <div class="tool-desc">Open-source alternativa zdarma pro Linux/Windows/Mac. Méně výkonný, ale funkční pro první projekty.</div>
+        <div class="tool-meta">
+          <span class="badge badge-free">Zdarma</span>
+          <span class="badge badge-beginner">Začátečníci</span>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Avisynth / VapourSynth</div>
+        <div class="tool-desc">Skriptovací nástroje pro pokročilou práci s videem. Slouží k interpolaci snímků a upscalingu zdrojového materiálu.</div>
+        <div class="tool-meta">
+          <span class="badge badge-free">Zdarma</span>
+          <span class="badge badge-advanced">Pokročilí</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPY -->
+<section id="tipy" class="tips-bg">
+  <div class="container">
+    <div class="section-label">Zlatá pravidla</div>
+    <h2 class="section-title">Tipy, které ti ušetří bolest</h2>
+    <div class="divider"></div>
+    <p class="section-intro">Zkušenosti, které si AMV tvůrci předávají roky. Přečti si je dříve, než uděláš stejné chyby.</p>
+    <div class="tip-list">
+      <div class="tip">
+        <div class="tip-icon tip-icon-red">🎵</div>
+        <div>
+          <h4>Slyš hudbu, nejen poslouchej</h4>
+          <p>Nauč se analyzovat strukturu písně. Refrénu, verse, bridge – každá část má jiný charakter a vyžaduje jiné záběry. Klikej si doby v hlavě, než začneš stříhat.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon tip-icon-purple">✂️</div>
+        <div>
+          <h4>První AMV bude špatné – a to je v pořádku</h4>
+          <p>Všichni začínali se špatnými videi. Zveřejni ho, přijmi zpětnou vazbu a začni druhé. Zlepšení přichází jen praxí, ne odkládáním.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon tip-icon-orange">👁️</div>
+        <div>
+          <h4>Sleduj jiná AMV – aktivně, ne pasivně</h4>
+          <p>Při sledování top AMV se ptej: Proč tento záběr? Proč tento střih? Kde je přechod? Aktivní sledování tě naučí více než hodiny u editoru.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon tip-icon-green">💾</div>
+        <div>
+          <h4>Zálohuj projekt průběžně</h4>
+          <p>Ztratit 10 hodin práce kvůli pádu editoru bolí víc než cokoli jiného. Ukládej projekt každých 15 minut a dělej zálohy na externím disku nebo cloudu.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon tip-icon-blue">🌍</div>
+        <div>
+          <h4>Zapoj se do komunity</h4>
+          <p>Discord servery jako AMV Discord, r/AmvCreators nebo Akross.ru jsou plné tvůrců ochotných pomoci. Sdílej rozdělanou práci a ptej se – komunita je přátelská.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon tip-icon-red">⚖️</div>
+        <div>
+          <h4>Pozor na autorská práva</h4>
+          <p>YouTube aktivně detekuje hudbu přes Content ID. Pro soukromé sdílení to nevadí, ale pro veřejné zveřejnění používej royalty-free hudbu nebo buď připraven na monetizaci třetí stranou. Anime záběry jsou v šedé zóně – respektuj fair use.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-label" style="display:inline-block; margin-bottom: 1.5rem;">Jsi připraven?</div>
+  <h2>Přestaň číst.<br>Začni stříhat.</h2>
+  <p>Nejlepší AMV je to, které existuje. Otevři editor a udělej první střih dnes.</p>
+  <div class="btn-group">
+    <a href="#jak-zacit" class="btn btn-primary">Zpět na postup</a>
+    <a href="#software" class="btn btn-ghost">Vybrat software</a>
+  </div>
+</section>
+
+<footer>
+  <p>Vytvořeno s ❤️ pro českou AMV komunitu &nbsp;·&nbsp; </span> &nbsp;·&nbsp; 2026</p>
+  <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.5;">Pouze pro vzdělávací účely. Respektuj autorská práva tvůrců anime a hudebníků.</p>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
